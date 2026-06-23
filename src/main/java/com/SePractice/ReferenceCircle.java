@@ -4,7 +4,7 @@ import java.awt.*;
 import java.util.Objects;
 
 public class ReferenceCircle {
-    int radius;
+    private int radius;
 
 
     public ReferenceCircle(int radius) {
