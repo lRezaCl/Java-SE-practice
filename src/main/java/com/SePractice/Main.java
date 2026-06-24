@@ -5,7 +5,7 @@ public class Main {
         ReferenceCircle referenceCircle = new ReferenceCircle(10);
         referenceCircle.setRadius(100);
 
-        Association association = new Association(referenceCircle);
-        System.out.println(association.getReferenceCircle());
+        Aggregation aggregation = new Aggregation(referenceCircle);
+        System.out.println(aggregation.getReferenceCircle().getRadius());
     }
 }
