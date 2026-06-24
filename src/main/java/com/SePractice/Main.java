@@ -3,20 +3,11 @@ import java.awt.*;
 
 public class Main {
     public static void main(String[] args) {
-//   UpCasting
-        Animal animal = new Dog();
-        animal.move();
-        Animal animal2 = new Bird("pretty");
+//      Generics
+        Generics<Integer> number = new Generics<Integer>(10,5);
+        System.out.println((number.getLastName()+number.getFirstName()));
 
-        Animal animal3 = (Animal) animal2;
-//   DownCasting
-        Dog dog = (Dog) animal;
-        dog.move();
-
-        if (animal3 instanceof Bird) {
-            Bird bird = (Bird) animal2;
-            bird.move();
-            System.out.println(bird.getName());
-        }
+        Generics<String> string = new Generics<String>("Reza","Shahrajabian");
+        System.out.println((string.getFirstName().concat(string.getLastName())));
     }
 }
