@@ -3,11 +3,20 @@ import java.awt.*;
 
 public class Main {
     public static void main(String[] args) {
-        ReferenceCircle referenceCircle = new ReferenceCircle(10,50);
-        Inheritance inhertance = new Inheritance(Color.RED,referenceCircle.getRadius(),referenceCircle.getPluse());
+//   UpCasting
+        Animal animal = new Dog();
+        animal.move();
+        Animal animal2 = new Bird("pretty");
 
-        System.out.println(inhertance.getRadius());
-        System.out.println(inhertance.getColor());
-        System.out.println(inhertance.getPluse());
+        Animal animal3 = (Animal) animal2;
+//   DownCasting
+        Dog dog = (Dog) animal;
+        dog.move();
+
+        if (animal3 instanceof Bird) {
+            Bird bird = (Bird) animal2;
+            bird.move();
+            System.out.println(bird.getName());
+        }
     }
 }
