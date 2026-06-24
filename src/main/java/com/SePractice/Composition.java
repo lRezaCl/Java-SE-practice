@@ -1,9 +1,9 @@
 package com.SePractice;
 
-public class Aggregation {
+public class Composition {
     private ReferenceCircle referenceCircle;
 
-    public Aggregation(ReferenceCircle referenceCircle) {
+    public Composition(ReferenceCircle referenceCircle) {
     this.referenceCircle = referenceCircle;
     }
 
