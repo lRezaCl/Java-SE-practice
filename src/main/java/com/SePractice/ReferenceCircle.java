@@ -10,9 +10,14 @@ public class ReferenceCircle {
     public ReferenceCircle(int radius) {
         this.radius = radius;
     }
-    public ReferenceCircle(ReferenceCircle referenceCircle) {
-        this.radius = referenceCircle.radius;
+    public int getRadius() {
+        return radius;
     }
+    public void setRadius(int radius) {
+        this.radius = radius;
+    }
+
+
 
     @Override
     public boolean equals(Object o) {
