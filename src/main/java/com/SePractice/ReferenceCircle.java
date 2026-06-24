@@ -5,18 +5,25 @@ import java.util.Objects;
 
 public class ReferenceCircle {
     private int radius;
+    private int pluse;
 
+    public ReferenceCircle() {}
 
-    public ReferenceCircle(int radius) {
+    public ReferenceCircle(int radius, int pluse) {
         this.radius = radius;
+        this.pluse = pluse;
     }
+
+    public int getPluse() {
+        return pluse;
+    }
+
     public int getRadius() {
         return radius;
     }
     public void setRadius(int radius) {
         this.radius = radius;
     }
-
 
 
     @Override
