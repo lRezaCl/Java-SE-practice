@@ -5,17 +5,16 @@ import java.util.concurrent.Executors;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
-//      threa 1
-        new Thread(() -> {new thread1().run();}).start();
-        Thread name = new thread1();
-        name.start();
-        Thread name1 = new thread1();
-        name1.start();
-        Thread name2 = new thread1();
-        name2.join();
+//        thread pool
+        ExecutorService executor = Executors.newFixedThreadPool(5);
+//        executor.execute(new thread1());
+//        executor.execute(new thread1());
+//
+        for (int i = 0; i < 1; i++) {
+            executor.execute(new thread1());
+            executor.execute(new thread2());
+            executor.execute(new thread2());
 
-        thread2 name2 = new thread2();
-        name2.run();
-
+        }
     }
 }
