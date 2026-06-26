@@ -16,24 +16,17 @@ public class Main {
         String salary = sc.nextLine();
         try {
             Connection connection = DriverManager.getConnection("jdbc:h2:file:./test");
-            Statement statement = connection.createStatement();
+            String  query = "INSERT INTO employee (fname,lname,salary) VALUES (?,?,?)";
 
-            String query = String.format(
-                    "insert into EMPLOYEE (FNAME, LNAME, SALARY) values ( '%s', '%s', '%s') )"
-                    , fname, lname, salary);
+            PreparedStatement preparedStatement = connection.prepareStatement(query);
 
-            statement.executeUpdate(query);
+            preparedStatement.setString(1, fname);
+            preparedStatement.setString(2, lname);
+            preparedStatement.setString(3, salary);
+
+            preparedStatement.executeUpdate();
+
             System.out.println("Employee inserted successfully");
-
-//            String querySelect = "select * from EMPLOYEE";
-//            ResultSet resultSet = statement.executeQuery(querySelect);
-//            while (resultSet.next()) {
-//                String string = resultSet.getString(1);
-//                String string1 = resultSet.getString(2);
-//                String string2 = resultSet.getString(3);
-//                String string3 = resultSet.getString(4);
-//                System.out.println(string + " " + string1 + " " + string2 + " " + string3);
-//            }
         } catch (SQLException e) {
             e.printStackTrace();
             System.out.println("Connection Failed! Check output console");
