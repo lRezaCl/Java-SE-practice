@@ -14,22 +14,11 @@ public class Main {
         String lname = sc.nextLine();
         System.out.println("Enter the salary");
         String salary = sc.nextLine();
-        try {
-            Connection connection = DriverManager.getConnection("jdbc:h2:file:./test");
-            String  query = "INSERT INTO employee (fname,lname,salary) VALUES (?,?,?)";
+        double sa = Double.parseDouble(salary);
 
-            PreparedStatement preparedStatement = connection.prepareStatement(query);
+        Employee employee =new Employee(fname,lname,sa);
+        EmployeeImp employeeImp = new EmployeeImp();
+        employeeImp.saveEmployee(employee);
 
-            preparedStatement.setString(1, fname);
-            preparedStatement.setString(2, lname);
-            preparedStatement.setString(3, salary);
-
-            preparedStatement.executeUpdate();
-
-            System.out.println("Employee inserted successfully");
-        } catch (SQLException e) {
-            e.printStackTrace();
-            System.out.println("Connection Failed! Check output console");
-        }
     }
 }
